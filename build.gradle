@@ -1,0 +1,5 @@
+// Jarvis — root build script.
+// Pure Java project: no Kotlin Gradle plugin, no KSP/KAPT anywhere.
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 dynamic-free theme. Day/Night aware, no action bar so every
+         screen can provide its own MaterialToolbar (or none, for onboarding). -->
+    <style name="Theme.Jarvis" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/jarvis_primary</item>
+        <item name="colorPrimaryContainer">@color/jarvis_primary_container</item>
+        <item name="colorSecondary">@color/jarvis_secondary</item>
+        <item name="android:colorBackground">@color/jarvis_background</item>
+        <item name="colorSurface">@color/jarvis_surface</item>
+        <item name="colorOnPrimary">@color/jarvis_on_primary</item>
+        <item name="colorOnSurface">@color/jarvis_on_surface</item>
+        <item name="android:statusBarColor">@color/jarvis_primary</item>
+    </style>
+
+    <!-- Small caps section header used across the Settings screen. -->
+    <style name="SettingsSectionHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">26dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+</resources>

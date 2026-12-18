@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The accessibility service has two jobs, and the config reflects both:
+
+    1. Global actions (back, home, recents, lock, scroll) — these need no
+       window access at all.
+    2. "Open <app> and type/send ..." automation — this DOES need to read the
+       target app's view tree so it can find the text field and the Send
+       button.
+
+  Scope of job 2, deliberately narrow:
+    * canRetrieveWindowContent = true  (required to read nodes at all)
+    * flagReportViewIds              (so a Send button can be recognised by
+                                       its resource id as well as its label)
+    * typeWindowStateChanged only fires the runner; typeWindowContentChanged
+      is needed because a Send button often APPEARS after the text is typed.
+      Both events are ignored unless a task is actually running, so the
+      service still does not passively observe what is on screen.
+    * canPerformGestures = true — needed by dispatchGesture(). Without this
+      attribute the scroll actions silently returned false.
+
+  The blast radius stays small: nodes are only read while a single, explicit,
+  user-spoken task is in flight, and the runner times out on its own.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagReportViewIds|flagIncludeNotImportantViews"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_desc"
+    android:notificationTimeout="100" />

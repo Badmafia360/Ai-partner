@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jarvis_primary">#FF6750A4</color>
+    <color name="jarvis_primary_container">#FFEADDFF</color>
+    <color name="jarvis_secondary">#FF625B71</color>
+    <color name="jarvis_background">#FFFEF7FF</color>
+    <color name="jarvis_surface">#FFFEF7FF</color>
+    <color name="jarvis_on_primary">#FFFFFFFF</color>
+    <color name="jarvis_on_surface">#FF1D1B20</color>
+
+    <color name="bubble_user">#FFDCE3FF</color>
+    <color name="bubble_assistant">#FFF3EDF7</color>
+
+    <color name="ic_launcher_background">#FF6750A4</color>
+
+    <color name="test_ok">#FF2E7D32</color>
+    <color name="test_fail">#FFC62828</color>
+</resources>

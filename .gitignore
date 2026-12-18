@@ -1,0 +1,13 @@
+# Build artifacts
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Not for public distribution
+dist/
+release.keystore

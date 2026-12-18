@@ -1,0 +1,133 @@
+// Jarvis app module.
+//
+// NOTE ON "NO KOTLIN": this is a pure-Java project.
+//   * every source file lives in src/main/java and ends with .java
+//   * the Kotlin Gradle plugin, KSP and KAPT are never applied
+//   * Room runs through javac's built-in `annotationProcessor` (no kapt)
+//   * Retrofit 2.9 + OkHttp 3.14 are used deliberately: they are the last
+//     releases written entirely in Java, so no Kotlin runtime enters the APK
+//     from our own dependencies.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.jarvis.assistant'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.jarvis.assistant"
+        minSdk 26
+        targetSdk 34
+        versionCode 6
+        versionName "1.0.5"
+
+        // MediaPipe's on-device engine ships native libraries for four ABIs
+        // (~53 MB uncompressed). Only the two ARM ones are kept, which is
+        // everything a real phone needs and cuts the APK substantially.
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    // Declared before buildTypes: Groovy evaluates the block top-down, so the
+    // release signing config must already exist when it is referenced.
+    signingConfigs {
+        release {
+            // Personal, local-only keystore: never share it, and never use it
+            // for anything you intend to publish.
+            storeFile file("../release.keystore")
+            storePassword "jarvis-release"
+            keyAlias "jarvis"
+            keyPassword "jarvis-release"
+        }
+    }
+
+    buildTypes {
+        release {
+            // Keeps build output lean; debug logging is already compiled out
+            // of release builds via BuildConfig.DEBUG guards.
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // A real (self-signed) certificate instead of "CN=Android Debug".
+            // Device AV heuristics — Vivo iManager especially — treat the
+            // stock debug cert as untrusted and flag sideloaded builds.
+            signingConfig signingConfigs.release
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        // Java 17 source/target, compiled with the JDK 21 toolchain installed in
+        // Termux. No Kotlin compatibility flags are required.
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        // AGP 8 no longer generates BuildConfig unless asked. We use it to
+        // keep debug-only HTTP logging out of release builds.
+        buildConfig true
+    }
+
+    // aapt2 under qemu is ~5x slower than native; a few tasks are worth skipping
+    // while we iterate.
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+dependencies {
+    // ---- AndroidX core / UI -------------------------------------------------
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.fragment:fragment:1.8.5'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // Material Components (XML themes + widgets, pure Java)
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // ---- MVVM: ViewModel + LiveData ----------------------------------------
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
+
+    // ---- Room (local database) ----------------------------------------------
+    // Deliberately `annotationProcessor`, NOT kapt/ksp: those need Kotlin.
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // ---- EncryptedSharedPreferences (Claude API key) -----------------------
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // ---- Networking: direct calls to api.anthropic.com ---------------------
+    // Retrofit 2.9.0 / OkHttp 3.14.9 = last pure-Java releases (OkHttp 4+ and
+    // Retrofit 2.10+ are Kotlin and would pull kotlin-stdlib into the APK).
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:3.14.9'
+
+    // ---- On-device LLM (the "local model" option) --------------------------
+    // MediaPipe LLM Inference: a *Java* API with prebuilt native libraries,
+    // so no NDK/CMake is needed. It runs a .task model fully offline.
+    // (LiteRT-LM, its successor, is Kotlin-only — hence this one.)
+    implementation 'com.google.mediapipe:tasks-genai:0.10.27'
+}

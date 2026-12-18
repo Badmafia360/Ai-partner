@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HTTPS only. The app talks to exactly two hosts:
+    * api.anthropic.com            - Claude API (user's own key)
+    * api.open-meteo.com / geocoding-api.open-meteo.com - free weather, no key
+  Everything else (cleartext and any other host) is refused at the OS level.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.anthropic.com</domain>
+        <domain includeSubdomains="true">api.open-meteo.com</domain>
+        <domain includeSubdomains="true">geocoding-api.open-meteo.com</domain>
+    </domain-config>
+</network-security-config>

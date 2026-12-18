@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_memories"
+        android:title="@string/menu_memories"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_history"
+        android:title="@string/menu_history"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_notes"
+        android:title="@string/menu_notes"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_briefing"
+        android:title="@string/menu_briefing"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_access"
+        android:title="@string/menu_access"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/menu_settings"
+        app:showAsAction="ifRoom" />
+</menu>
